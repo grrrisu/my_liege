@@ -20,78 +20,136 @@
   themes: false;
 }
 
-/* daisyUI theme plugin. You can update this file by fetching the latest version with:
-  curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui-theme.js
-  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
-  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
 @plugin "../vendor/daisyui-theme" {
-  name: "dark";
-  default: false;
-  prefersdark: true;
-  color-scheme: "dark";
-  --color-base-100: oklch(30.33% 0.016 252.42);
-  --color-base-200: oklch(25.26% 0.014 253.1);
-  --color-base-300: oklch(20.15% 0.012 254.09);
-  --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: oklch(58% 0.233 277.117);
-  --color-primary-content: oklch(96% 0.018 272.314);
-  --color-secondary: oklch(58% 0.233 277.117);
-  --color-secondary-content: oklch(96% 0.018 272.314);
-  --color-accent: oklch(60% 0.25 292.717);
-  --color-accent-content: oklch(96% 0.016 293.756);
-  --color-neutral: oklch(37% 0.044 257.287);
-  --color-neutral-content: oklch(98% 0.003 247.858);
-  --color-info: oklch(58% 0.158 241.966);
-  --color-info-content: oklch(97% 0.013 236.62);
-  --color-success: oklch(60% 0.118 184.704);
-  --color-success-content: oklch(98% 0.014 180.72);
-  --color-warning: oklch(66% 0.179 58.318);
-  --color-warning-content: oklch(98% 0.022 95.277);
-  --color-error: oklch(58% 0.253 17.585);
-  --color-error-content: oklch(96% 0.015 12.422);
-  --radius-selector: 0.25rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.21875rem;
-  --size-field: 0.21875rem;
-  --border: 1.5px;
-  --depth: 1;
-  --noise: 0;
-}
-
-@plugin "../vendor/daisyui-theme" {
-  name: "light";
+  name: "myliege";
   default: true;
   prefersdark: false;
-  color-scheme: "light";
-  --color-base-100: oklch(98% 0 0);
-  --color-base-200: oklch(96% 0.001 286.375);
-  --color-base-300: oklch(92% 0.004 286.32);
-  --color-base-content: oklch(21% 0.006 285.885);
-  --color-primary: oklch(70% 0.213 47.604);
-  --color-primary-content: oklch(98% 0.016 73.684);
-  --color-secondary: oklch(55% 0.027 264.364);
-  --color-secondary-content: oklch(98% 0.002 247.839);
-  --color-accent: oklch(0% 0 0);
-  --color-accent-content: oklch(100% 0 0);
-  --color-neutral: oklch(44% 0.017 285.786);
-  --color-neutral-content: oklch(98% 0 0);
-  --color-info: oklch(62% 0.214 259.815);
-  --color-info-content: oklch(97% 0.014 254.604);
-  --color-success: oklch(70% 0.14 182.503);
-  --color-success-content: oklch(98% 0.014 180.72);
-  --color-warning: oklch(66% 0.179 58.318);
-  --color-warning-content: oklch(98% 0.022 95.277);
-  --color-error: oklch(58% 0.253 17.585);
-  --color-error-content: oklch(96% 0.015 12.422);
-  --radius-selector: 0.25rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.21875rem;
-  --size-field: 0.21875rem;
-  --border: 1.5px;
+  color-scheme: light;
+
+  /* Base */
+  --color-base-100: #E8D2AA;
+  --color-base-200: #D5B98B;
+  --color-base-300: #BFA078;
+  --color-base-content: #30251D;
+
+  /* Primary - Royal Purpure (the liege's colour) */
+  --color-primary: #5E3F5E;
+  --color-primary-content: #F4E8D0;
+
+  /* Secondary - Heraldic Azure */
+  --color-secondary: #3F5568;
+  --color-secondary-content: #F4E8D0;
+
+  /* Accent - Gilt (illumination; fills only, never text on parchment) */
+  --color-accent: #C49A50;
+  --color-accent-content: #30251D;
+
+  /* Neutral - Iron-gall Ink */
+  --color-neutral: #30251D;
+  --color-neutral-content: #F4E8D0;
+
+  /* Semantic colours - each its own hue */
+  --color-info: #4A6A80;          /* slate blue */
+  --color-info-content: #F4E8D0;
+
+  --color-success: #5C6136;       /* deep olive / vert */
+  --color-success-content: #F4E8D0;
+
+  --color-warning: #C8862F;       /* amber, warmer than gilt */
+  --color-warning-content: #30251D;
+
+  --color-error: #843F36;         /* wine / gules */
+  --color-error-content: #F4E8D0;
+
+  /* Custom colours (registered as utilities in the @theme block below) */
+  --color-parchment: #E8D2AA;
+  --color-vellum: #D5B98B;
+  --color-aged-paper: #BFA078;
+
+  --color-ink: #30251D;
+  --color-ink-soft: #745033;
+
+  --color-gold: #C49A50;
+  --color-gold-dark: #967039;
+
+  --color-terracotta: #A85F38;
+  --color-olive: #73764C;
+  --color-heraldic-blue: #536B7D;
+  --color-wine: #843F36;
+
+  --color-paper-light: #F4E8D0;
+  --color-royal-plum: #806080;
+
+  /* Shape and interaction */
+  /* Crisp, inked edges and a paper grain */
+  --radius-selector: 0.125rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
   --depth: 1;
-  --noise: 0;
+  --noise: 1;
+}
+
+/* Register custom colours with Tailwind so bg-*, text-*, border-*, etc. exist.
+   These are fallback values; the daisyUI theme above overrides them per theme. */
+@theme {
+  --color-parchment: #E8D2AA;
+  --color-vellum: #D5B98B;
+  --color-aged-paper: #BFA078;
+
+  --color-ink: #30251D;
+  --color-ink-soft: #745033;
+
+  --color-gold: #C49A50;
+  --color-gold-dark: #967039;
+
+  --color-terracotta: #A85F38;
+  --color-olive: #73764C;
+  --color-heraldic-blue: #536B7D;
+  --color-wine: #843F36;
+
+  --color-paper-light: #F4E8D0;
+  --color-royal-plum: #806080;
+}
+
+/* The five mana colours: game roles mapped onto the palette above, giving bg-mana-red,
+   text-mana-blue, border-mana-green, ... Change a mana colour here, nowhere else.
+   `inline` makes the utilities use the palette variable directly, so a theme that
+   overrides e.g. --color-wine changes mana red with it.
+   In Elixir, use MyLiegeWeb.ManaComponents.mana_bg/1 rather than these classes by hand. */
+@theme inline {
+  --color-mana-red: var(--color-wine);
+  --color-mana-blue: var(--color-heraldic-blue);
+  --color-mana-green: var(--color-olive);
+  --color-mana-yellow: var(--color-gold);
+  --color-mana-violet: var(--color-royal-plum);
+}
+
+/* Paper grain: ink-coloured flecks (#30251D) on the page, tiled at a fixed 200px so the
+   grain is the same size everywhere. Unlike daisyUI's --fx-noise (which is only visible
+   when stretched, as on alerts) it is coarse enough to show at 1:1. Tune it in the SVG:
+   baseFrequency = fleck size (lower is coarser), the last colour-matrix row = how many
+   flecks (2.5 -1.1), opacity = how dark. --noise: 0 in the theme turns it off. */
+@layer base {
+  :root {
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.19  0 0 0 0 0.145  0 0 0 0 0.11  0 0 0 2.5 -1.1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23a%29' opacity='0.2'/%3E%3C/svg%3E");
+  }
+
+  /* On body, not :root: daisyUI sets the `background` shorthand on :root, which would
+     reset the image. The page colour (base-100) still comes from :root and shows through. */
+  body {
+    min-height: 100dvh;
+    background-image: var(--paper-grain);
+    background-size: calc(var(--noise) * 200px);
+  }
+}
+
+/* The same grain for any surface with its own background: class="bg-base-200 paper-grain" */
+@utility paper-grain {
+  background-image: var(--paper-grain);
+  background-size: calc(var(--noise) * 200px);
 }
 
 /* Add variants based on LiveView classes */

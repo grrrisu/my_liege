@@ -20,6 +20,7 @@ defmodule MyLiegeWeb.Router do
     get "/", PageController, :home
     live "/game", GameLive
     live "/map", MapLive
+    live "/theme", ThemeLive
   end
 
   # Other scopes may use custom stacks.
