@@ -37,7 +37,7 @@ defmodule MyLiegeWeb.Layouts do
     ~H"""
     <header id="site-header" class="navbar border-b border-base-300 px-4 sm:px-6 lg:px-8">
       <div class="flex-1">
-        <a href={~p"/"} id="site-home" class="text-lg font-semibold tracking-wide">My Liege</a>
+        <a href={~p"/"} id="site-home" class="font-gothic text-2xl font-semibold">My Liege</a>
       </div>
       <nav class="flex-none">
         <ul class="flex items-center gap-1">

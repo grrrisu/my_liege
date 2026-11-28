@@ -56,6 +56,26 @@ defmodule MyLiegeWeb.ThemeLive do
           <h1 class="text-3xl font-semibold">The myliege theme</h1>
         </header>
 
+        <section id="theme-typography" class="space-y-3">
+          <h2 class="text-lg font-semibold">Typography</h2>
+          <p class="text-sm text-ink-soft">
+            Grenze Gotisch (<code>font-gothic</code>) for h1 and h2; Alegreya (<code>font-body</code>) for everything else.
+          </p>
+          <div class="space-y-1 font-gothic">
+            <p class="text-4xl font-light">Light 300: By the grace of the Crown</p>
+            <p class="text-4xl font-normal">Regular 400: By the grace of the Crown</p>
+            <p class="text-4xl font-semibold">Semibold 600: By the grace of the Crown</p>
+            <p class="text-4xl font-black">Black 900: By the grace of the Crown</p>
+          </div>
+          <div class="max-w-prose space-y-1">
+            <p>
+              Body text: the granary holds what the harvest gave, and the <em>king's men</em>
+              count it twice. <strong>Bold</strong>, <em>italic</em>.
+            </p>
+            <p>Numbers: food 124 · gold 1,080 · week 48 · 20.0%</p>
+          </div>
+        </section>
+
         <section id="theme-colors" class="space-y-3">
           <h2 class="text-lg font-semibold">Theme colours</h2>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
