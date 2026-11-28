@@ -16,6 +16,7 @@ defmodule MyLiegeWeb.ThemeLive do
     {"success", "bg-success text-success-content"},
     {"warning", "bg-warning text-warning-content"},
     {"error", "bg-error text-error-content"},
+    {"base-50", "bg-base-50 text-base-content"},
     {"base-100", "bg-base-100 text-base-content"},
     {"base-200", "bg-base-200 text-base-content"},
     {"base-300", "bg-base-300 text-base-content"}

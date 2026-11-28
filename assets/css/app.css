@@ -26,7 +26,8 @@
   prefersdark: false;
   color-scheme: light;
 
-  /* Base */
+  /* Base (base-50 is ours, not daisyUI's: the page background, lighter than base-100) */
+  --color-base-50: #F0E2C6;
   --color-base-100: #E8D2AA;
   --color-base-200: #D5B98B;
   --color-base-300: #BFA078;
@@ -95,6 +96,8 @@
 /* Register custom colours with Tailwind so bg-*, text-*, border-*, etc. exist.
    These are fallback values; the daisyUI theme above overrides them per theme. */
 @theme {
+  --color-base-50: #F0E2C6;
+
   --color-parchment: #E8D2AA;
   --color-vellum: #D5B98B;
   --color-aged-paper: #BFA078;
@@ -134,6 +137,9 @@
    flecks (2.5 -1.1), opacity = how dark. --noise: 0 in the theme turns it off. */
 @layer base {
   :root {
+    /* daisyUI paints :root with --root-bg (base-100 by default); use the lighter base-50.
+       Specificity beats daisyUI's :where() default. */
+    --root-bg: var(--color-base-50);
     --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.19  0 0 0 0 0.145  0 0 0 0 0.11  0 0 0 2.5 -1.1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23a%29' opacity='0.2'/%3E%3C/svg%3E");
   }
 
@@ -157,8 +163,6 @@
 @custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
 @custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
 
-/* Use the data attribute for dark mode  */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
