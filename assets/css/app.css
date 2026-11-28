@@ -93,9 +93,44 @@
   --noise: 1;
 }
 
+/* Grenze Gotisch, a variable font (weights 100-900), served by Phoenix from priv/static/fonts.
+   swap: text shows at once in the fallback font and switches when the file has loaded. */
+@font-face {
+  font-family: "Grenze Gotisch";
+  src: url("/fonts/GrenzeGotisch-VariableFont_wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Alegreya, the body font: variable, weights 400-900, roman and italic.
+   From github.com/google/fonts (SIL Open Font License, see fonts/Alegreya-OFL.txt). */
+@font-face {
+  font-family: "Alegreya";
+  src: url("/fonts/Alegreya-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alegreya";
+  src: url("/fonts/Alegreya-Italic-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* Register custom colours with Tailwind so bg-*, text-*, border-*, etc. exist.
    These are fallback values; the daisyUI theme above overrides them per theme. */
 @theme {
+  /* Blackletter display font for headings: class="font-gothic" */
+  --font-gothic: "Grenze Gotisch", Georgia, serif;
+  /* Body font: class="font-body", and the page default (Tailwind's preflight uses
+     --default-font-family for html) */
+  --font-body: "Alegreya", Georgia, serif;
+  --default-font-family: var(--font-body);
+
   --color-base-50: #F0E2C6;
 
   --color-parchment: #E8D2AA;
@@ -143,10 +178,22 @@
     --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.19  0 0 0 0 0.145  0 0 0 0 0.11  0 0 0 2.5 -1.1'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23a%29' opacity='0.2'/%3E%3C/svg%3E");
   }
 
+  /* Page and section titles in blackletter; everything else in Alegreya (the default font,
+     see @theme). Tailwind's font-* classes on an element still override this. */
+  h1,
+  h2 {
+    font-family: var(--font-gothic);
+  }
+
   /* On body, not :root: daisyUI sets the `background` shorthand on :root, which would
-     reset the image. The page colour (base-100) still comes from :root and shows through. */
+     reset the image. The page colour (base-50) still comes from :root and shows through.
+     lnum + tnum: Alegreya's numbers otherwise vary in height and width (1,080 dips below
+     the line); these make them line up in tables. Set as features, not
+     font-variant-numeric, so Tailwind's tabular-nums etc. add to them instead of
+     replacing them. */
   body {
     min-height: 100dvh;
+    font-feature-settings: "lnum" 1, "tnum" 1;
     background-image: var(--paper-grain);
     background-size: calc(var(--noise) * 200px);
   }

@@ -7,7 +7,7 @@ defmodule MyLiegeWeb.ThemeLiveTest do
     {:ok, view, _html} = live(conn, ~p"/theme")
 
     for id <-
-          ~w(theme-colors custom-colors mana-colors theme-buttons theme-badges theme-alerts theme-form theme-card) do
+          ~w(theme-typography theme-colors custom-colors mana-colors theme-buttons theme-badges theme-alerts theme-form theme-card) do
       assert has_element?(view, "#theme-showcase ##{id}")
     end
   end
