@@ -86,6 +86,7 @@ defmodule MyLiegeWeb do
       import Phoenix.HTML
       # Core UI components
       import MyLiegeWeb.CoreComponents
+      import MyLiegeWeb.ManaComponents
 
       # Common modules used in templates
       alias MyLiegeWeb.Layouts

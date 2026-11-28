@@ -20,14 +20,6 @@ defmodule MyLiegeWeb.GameLive do
 
   alias MyLiege.Reporting
 
-  @colour_classes %{
-    green: "bg-green-600",
-    blue: "bg-blue-600",
-    red: "bg-red-600",
-    yellow: "bg-yellow-400",
-    violet: "bg-violet-600"
-  }
-
   @impl true
   def mount(_params, _session, socket) do
     game = Game.new(Config.from_csv())
@@ -253,7 +245,7 @@ defmodule MyLiegeWeb.GameLive do
         <p
           :if={@won?}
           id="congratulations"
-          class="rounded bg-green-100 px-4 py-3 font-semibold text-green-900"
+          class="rounded-box bg-success px-4 py-3 font-semibold text-success-content"
         >
           Congratulations, my liege! Your village has lasted {@game.config.game_years} years.
         </p>
@@ -269,7 +261,7 @@ defmodule MyLiegeWeb.GameLive do
               <h2 class="mb-2 font-semibold">Manameter</h2>
               <div class="flex gap-4">
                 <div :for={colour <- Pentagon.colours()} id={"share-#{colour}"} class="text-center">
-                  <div class={["mx-auto h-8 w-8 rounded", colour_class(colour)]}></div>
+                  <div class={["mx-auto h-8 w-8 rounded", mana_bg(colour)]}></div>
                   <div class="mt-1 text-sm tabular-nums">
                     {@game.manameter |> Map.fetch!(colour) |> per_mille()}
                   </div>
@@ -303,7 +295,7 @@ defmodule MyLiegeWeb.GameLive do
                   id={"books-#{colour}"}
                   class="inline-flex items-center gap-1"
                 >
-                  <span class={["inline-block h-3 w-3 rounded-sm", colour_class(colour)]}></span>
+                  <span class={["inline-block h-3 w-3 rounded-sm", mana_bg(colour)]}></span>
                   {Map.fetch!(@game.books, colour)}
                 </span>
               </p>
@@ -324,7 +316,7 @@ defmodule MyLiegeWeb.GameLive do
                 >
                   <span class={[
                     "inline-block h-3 w-3 rounded-sm",
-                    type |> type_colour() |> colour_class()
+                    type |> type_colour() |> mana_bg()
                   ]}></span>
                   {invention_name(type)}: {effect_text(Inventions.effect(type, @game.config))}
                 </span>
@@ -344,13 +336,13 @@ defmodule MyLiegeWeb.GameLive do
               <p
                 :if={Grace.in_grace?(@game.week + 1, @game.config)}
                 id="grace-period"
-                class="mb-2 text-sm font-semibold text-green-700"
+                class="mb-2 text-sm font-semibold text-success"
               >
                 Grace period: no taxes and no demands until the end of week {Grace.last_week(
                   @game.config
                 )}.
               </p>
-              <p :if={@game.game_over} id="game-over" class="mb-2 font-semibold text-red-600">
+              <p :if={@game.game_over} id="game-over" class="mb-2 font-semibold text-error">
                 Game over: too many missed payments and demands.
               </p>
               <div :if={@game.tax_due} id="tax-due" class="flex items-center gap-3 text-sm">
@@ -366,8 +358,11 @@ defmodule MyLiegeWeb.GameLive do
                     phx-click="decide_tax"
                     phx-value-pay="true"
                     class={[
-                      "rounded border px-2 py-0.5 text-sm hover:bg-zinc-100",
-                      @game.pay_tax == true && "bg-zinc-900 text-white hover:bg-zinc-700"
+                      "rounded border px-2 py-0.5 text-sm",
+                      if(@game.pay_tax == true,
+                        do: "bg-neutral text-neutral-content hover:bg-ink-soft",
+                        else: "hover:bg-base-200"
+                      )
                     ]}
                   >
                     Pay
@@ -377,13 +372,16 @@ defmodule MyLiegeWeb.GameLive do
                     phx-click="decide_tax"
                     phx-value-pay="false"
                     class={[
-                      "rounded border px-2 py-0.5 text-sm hover:bg-zinc-100",
-                      @game.pay_tax == false && "bg-zinc-900 text-white hover:bg-zinc-700"
+                      "rounded border px-2 py-0.5 text-sm",
+                      if(@game.pay_tax == false,
+                        do: "bg-neutral text-neutral-content hover:bg-ink-soft",
+                        else: "hover:bg-base-200"
+                      )
                     ]}
                   >
                     Skip
                   </button>
-                  <span :if={is_nil(@game.pay_tax)} class="font-semibold text-red-600">
+                  <span :if={is_nil(@game.pay_tax)} class="font-semibold text-error">
                     decide before the next week
                   </span>
                 </span>
@@ -406,7 +404,7 @@ defmodule MyLiegeWeb.GameLive do
                   id="forecast-tax-outcome"
                   class={[
                     "font-semibold",
-                    if(@forecast.tax.shortfall > 0, do: "text-red-600", else: "text-green-700")
+                    if(@forecast.tax.shortfall > 0, do: "text-error", else: "text-success")
                   ]}
                 >
                   {if(@forecast.tax.shortfall > 0,
@@ -439,14 +437,14 @@ defmodule MyLiegeWeb.GameLive do
                   :if={@project_refusable?}
                   id="refuse-project"
                   phx-click="refuse_project"
-                  class="rounded border px-2 py-0.5 text-sm hover:bg-zinc-100"
+                  class="rounded border px-2 py-0.5 text-sm hover:bg-base-200"
                 >
                   Refuse
                 </button>
                 <span
                   :if={@game.deliver_demand == false}
                   id="project-refused"
-                  class="font-semibold text-red-600"
+                  class="font-semibold text-error"
                 >
                   refused: counts as a miss next week
                 </span>
@@ -465,8 +463,11 @@ defmodule MyLiegeWeb.GameLive do
                     phx-click="decide_demand"
                     phx-value-deliver="true"
                     class={[
-                      "rounded border px-2 py-0.5 text-sm hover:bg-zinc-100",
-                      @game.deliver_demand == true && "bg-zinc-900 text-white hover:bg-zinc-700"
+                      "rounded border px-2 py-0.5 text-sm",
+                      if(@game.deliver_demand == true,
+                        do: "bg-neutral text-neutral-content hover:bg-ink-soft",
+                        else: "hover:bg-base-200"
+                      )
                     ]}
                   >
                     Deliver
@@ -476,13 +477,16 @@ defmodule MyLiegeWeb.GameLive do
                     phx-click="decide_demand"
                     phx-value-deliver="false"
                     class={[
-                      "rounded border px-2 py-0.5 text-sm hover:bg-zinc-100",
-                      @game.deliver_demand == false && "bg-zinc-900 text-white hover:bg-zinc-700"
+                      "rounded border px-2 py-0.5 text-sm",
+                      if(@game.deliver_demand == false,
+                        do: "bg-neutral text-neutral-content hover:bg-ink-soft",
+                        else: "hover:bg-base-200"
+                      )
                     ]}
                   >
                     Refuse
                   </button>
-                  <span :if={is_nil(@game.deliver_demand)} class="font-semibold text-red-600">
+                  <span :if={is_nil(@game.deliver_demand)} class="font-semibold text-error">
                     decide before the next week
                   </span>
                 </span>
@@ -502,7 +506,7 @@ defmodule MyLiegeWeb.GameLive do
                   id="forecast-demand-outcome"
                   class={[
                     "font-semibold",
-                    if(@forecast.demand.met?, do: "text-green-700", else: "text-red-600")
+                    if(@forecast.demand.met?, do: "text-success", else: "text-error")
                   ]}
                 >
                   {if(@forecast.demand.met?, do: "Will be met", else: "Will fall short")}
@@ -529,7 +533,7 @@ defmodule MyLiegeWeb.GameLive do
                       :for={colour <- Pentagon.colours()}
                       class="mr-3 inline-flex items-center gap-1"
                     >
-                      <span class={["inline-block h-3 w-3 rounded-sm", colour_class(colour)]}></span>
+                      <span class={["inline-block h-3 w-3 rounded-sm", mana_bg(colour)]}></span>
                       {Map.fetch!(@report.mana, colour)}
                     </span>
                   </td>
@@ -538,7 +542,7 @@ defmodule MyLiegeWeb.GameLive do
                   <td class="pr-4">food left</td>
                   <td>
                     {units(@report.food_left)}
-                    <span :if={@report.food_short} class="ml-2 font-semibold text-red-600">short</span>
+                    <span :if={@report.food_short} class="ml-2 font-semibold text-error">short</span>
                   </td>
                 </tr>
                 <tr id="newborn">
@@ -546,7 +550,7 @@ defmodule MyLiegeWeb.GameLive do
                   <td>
                     <span
                       :if={@report.newborn}
-                      class={["inline-block h-5 w-5 rounded-sm", colour_class(@report.newborn.colour)]}
+                      class={["inline-block h-5 w-5 rounded-sm", mana_bg(@report.newborn.colour)]}
                       title={@report.newborn.colour}
                     ></span>
                     <span :if={!@report.newborn}>none</span>
@@ -558,7 +562,7 @@ defmodule MyLiegeWeb.GameLive do
                 </tr>
                 <tr :if={@report.tax} id="tax-outcome">
                   <td class="pr-4">tax</td>
-                  <td class={[@report.tax != :paid && "font-semibold text-red-600"]}>
+                  <td class={[@report.tax != :paid && "font-semibold text-error"]}>
                     {@report.tax}
                   </td>
                 </tr>
@@ -568,7 +572,7 @@ defmodule MyLiegeWeb.GameLive do
                 </tr>
                 <tr :if={@report.demand_outcome} id="demand-outcome">
                   <td class="pr-4">demand</td>
-                  <td class={[@report.demand_outcome != :delivered && "font-semibold text-red-600"]}>
+                  <td class={[@report.demand_outcome != :delivered && "font-semibold text-error"]}>
                     {@report.demand_outcome}
                   </td>
                 </tr>
@@ -579,7 +583,7 @@ defmodule MyLiegeWeb.GameLive do
               id="download-csv"
               phx-click="download_csv"
               phx-hook=".DownloadCsv"
-              class="rounded border px-4 py-2 text-sm hover:bg-zinc-100"
+              class="rounded border px-4 py-2 text-sm hover:bg-base-200"
             >
               Download CSV report
             </button>
@@ -621,7 +625,7 @@ defmodule MyLiegeWeb.GameLive do
           id={"building-#{place.id}"}
           class="flex flex-wrap items-center gap-3"
         >
-          <div class={["h-4 w-4 rounded-sm", place |> card_colour() |> colour_class()]}></div>
+          <div class={["h-4 w-4 rounded-sm", place |> card_colour() |> mana_bg()]}></div>
           <span class="min-w-24 text-sm">
             {place_name(place)}<span :if={site?(place)} class="opacity-60"> site</span>
           </span>
@@ -707,7 +711,7 @@ defmodule MyLiegeWeb.GameLive do
             id={"place-#{place.id}"}
             phx-click="place"
             phx-value-building={place.id}
-            class="rounded border px-2 py-0.5 text-sm hover:bg-zinc-100"
+            class="rounded border px-2 py-0.5 text-sm hover:bg-base-200"
           >
             Place here
           </button>
@@ -718,7 +722,7 @@ defmodule MyLiegeWeb.GameLive do
           class="flex flex-wrap items-center gap-3 opacity-60"
           title={locked_title(type, @game)}
         >
-          <div class={["h-4 w-4 rounded-sm", type |> type_colour() |> colour_class()]}></div>
+          <div class={["h-4 w-4 rounded-sm", type |> type_colour() |> mana_bg()]}></div>
           <span class="min-w-24 text-sm">{route_or_camp_name(type)}</span>
           <.locked type={type} game={@game} />
         </div>
@@ -735,7 +739,7 @@ defmodule MyLiegeWeb.GameLive do
             :if={@selected}
             id="unplace"
             phx-click="unplace"
-            class="rounded border px-2 py-0.5 text-sm hover:bg-zinc-100"
+            class="rounded border px-2 py-0.5 text-sm hover:bg-base-200"
           >
             Take out
           </button>
@@ -745,7 +749,7 @@ defmodule MyLiegeWeb.GameLive do
         id="next-week"
         phx-click="next_week"
         disabled={@blocked?}
-        class="mt-4 rounded bg-zinc-900 px-4 py-2 text-white hover:bg-zinc-700 disabled:opacity-40"
+        class="mt-4 rounded bg-primary px-4 py-2 text-primary-content hover:bg-royal-plum disabled:opacity-40"
       >
         Next week
       </button>
@@ -773,9 +777,9 @@ defmodule MyLiegeWeb.GameLive do
           phx-value-type={type}
           disabled={!@affordable? or missing(type, @game) != []}
           title={locked_title(type, @game)}
-          class="inline-flex items-center gap-2 rounded border px-2 py-1 text-sm hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+          class="inline-flex items-center gap-2 rounded border px-2 py-1 text-sm hover:bg-base-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
         >
-          <span class={["inline-block h-3 w-3 rounded-sm", type |> type_colour() |> colour_class()]}></span>
+          <span class={["inline-block h-3 w-3 rounded-sm", type |> type_colour() |> mana_bg()]}></span>
           {type}
           <.locked type={type} game={@game} />
         </button>
@@ -791,7 +795,7 @@ defmodule MyLiegeWeb.GameLive do
             id={"invention-#{type}"}
             class="flex flex-wrap items-center gap-2 text-sm"
           >
-            <span class={["inline-block h-3 w-3 rounded-sm", type |> type_colour() |> colour_class()]}></span>
+            <span class={["inline-block h-3 w-3 rounded-sm", type |> type_colour() |> mana_bg()]}></span>
             <span class="min-w-32">{invention_name(type)}</span>
             <%= case invention_state(type, @game) do %>
               <% :invented -> %>
@@ -807,7 +811,7 @@ defmodule MyLiegeWeb.GameLive do
                   id={"start-invention-#{type}"}
                   phx-click="start_invention"
                   phx-value-type={type}
-                  class="rounded border px-2 py-0.5 hover:bg-zinc-100"
+                  class="rounded border px-2 py-0.5 hover:bg-base-200"
                 >
                   start ({effect_text(Inventions.effect(type, @game.config))})
                 </button>
@@ -826,9 +830,9 @@ defmodule MyLiegeWeb.GameLive do
           id={"start-book-#{colour}"}
           phx-click="start_book"
           phx-value-colour={colour}
-          class="inline-flex items-center gap-2 rounded border px-2 py-1 text-sm hover:bg-zinc-100"
+          class="inline-flex items-center gap-2 rounded border px-2 py-1 text-sm hover:bg-base-200"
         >
-          <span class={["inline-block h-3 w-3 rounded-sm", colour_class(colour)]}></span>
+          <span class={["inline-block h-3 w-3 rounded-sm", mana_bg(colour)]}></span>
           write a {colour} book
         </button>
       </div>
@@ -858,7 +862,7 @@ defmodule MyLiegeWeb.GameLive do
           class="inline-flex items-center gap-0.5 tabular-nums"
           title={missing_text(item)}
         >
-          <span class={["inline-block h-3 w-3 rounded-sm", colour_class(elem(item, 1))]}></span>×{elem(
+          <span class={["inline-block h-3 w-3 rounded-sm", mana_bg(elem(item, 1))]}></span>×{elem(
             item,
             2
           )}
@@ -986,10 +990,10 @@ defmodule MyLiegeWeb.GameLive do
         phx-value-id={@worker.id}
         class={[
           "inline-block h-5 w-5 rounded-sm transition hover:scale-110",
-          colour_class(@worker.colour),
-          @worker.trained && "ring-2 ring-zinc-900",
+          mana_bg(@worker.colour),
+          @worker.trained && "ring-2 ring-neutral",
           @worker.travel > 0 && "opacity-40",
-          @selected && "outline-3 outline-offset-2 outline-zinc-900"
+          @selected && "outline-3 outline-offset-2 outline-neutral"
         ]}
         title={worker_title(@worker)}
       ></button>
@@ -1052,9 +1056,6 @@ defmodule MyLiegeWeb.GameLive do
 
   defp type_colour(type), do: Blueprint.fetch!(type).colour
 
-  defp colour_class(nil), do: "bg-zinc-400"
-  defp colour_class(colour), do: Map.fetch!(@colour_classes, colour)
-
   defp per_mille(share), do: "#{div(share, 10)}.#{rem(share, 10)}%"
 
   attr :forecast, :map, required: true
@@ -1065,7 +1066,7 @@ defmodule MyLiegeWeb.GameLive do
     <span class={["font-semibold", forecast_class(@forecast.direction)]}>
       {direction(@forecast.change)} {signed(@forecast.change)}/week
     </span>
-    <span :if={Map.get(@forecast, :weeks_left)} class="font-semibold text-red-600">
+    <span :if={Map.get(@forecast, :weeks_left)} class="font-semibold text-error">
       · runs out {if(@forecast.weeks_left == 0,
         do: "now",
         else: "in week #{@week + @forecast.weeks_left} (#{weeks(@forecast.weeks_left)})"
@@ -1074,8 +1075,8 @@ defmodule MyLiegeWeb.GameLive do
     """
   end
 
-  defp forecast_class(:rising), do: "text-green-700"
-  defp forecast_class(:falling), do: "text-red-600"
+  defp forecast_class(:rising), do: "text-success"
+  defp forecast_class(:falling), do: "text-error"
   defp forecast_class(:steady), do: "opacity-60"
 
   defp signed(amount) when amount > 0, do: "+" <> units(amount)
@@ -1121,8 +1122,8 @@ defmodule MyLiegeWeb.GameLive do
   defp signed_step(step) when step > 0, do: "+#{step}"
   defp signed_step(step), do: Integer.to_string(step)
 
-  defp step_class(step) when step > 0, do: "text-green-700"
-  defp step_class(step) when step < 0, do: "text-red-600"
+  defp step_class(step) when step > 0, do: "text-success"
+  defp step_class(step) when step < 0, do: "text-error"
   defp step_class(_step), do: "opacity-60"
 
   attr :game, Game, required: true
@@ -1153,7 +1154,7 @@ defmodule MyLiegeWeb.GameLive do
           id="forecast-bandits"
           class={[
             "ml-2",
-            if(@forecast.weeks_to_threshold == :never, do: "opacity-60", else: "text-red-600")
+            if(@forecast.weeks_to_threshold == :never, do: "opacity-60", else: "text-error")
           ]}
           title="at the last week's pressure, if nothing changes"
         >
@@ -1167,7 +1168,7 @@ defmodule MyLiegeWeb.GameLive do
       <p
         :if={@weeks_to_raid}
         id="bandits-approaching"
-        class="mt-1 text-sm font-semibold text-red-600 tabular-nums"
+        class="mt-1 text-sm font-semibold text-error tabular-nums"
       >
         Bandits are on their way: they raid in week {@game.bandits.raid_week} ({@weeks_to_raid} {if(
           @weeks_to_raid == 1,
@@ -1183,8 +1184,8 @@ defmodule MyLiegeWeb.GameLive do
   defp direction(change) when change < 0, do: "▼ falling"
   defp direction(_change), do: "● steady"
 
-  defp direction_class(change) when change > 0, do: "text-red-600"
-  defp direction_class(change) when change < 0, do: "text-green-700"
+  defp direction_class(change) when change > 0, do: "text-error"
+  defp direction_class(change) when change < 0, do: "text-success"
   defp direction_class(_change), do: "opacity-60"
 
   defp units(amount) do
