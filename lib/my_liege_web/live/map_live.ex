@@ -3,7 +3,7 @@ defmodule MyLiegeWeb.MapLive do
 
   def render(assigns) do
     ~H"""
-    <div id="game" class="grid h-screen game-shell">
+    <div id="game" class="grid h-screen map-grid">
       <div id="timer" class="col-span-full min-h-0 overflow-hidden">
         <svg class="block size-full" viewBox="0 0 2172 724" preserveAspectRatio="xMidYMid slice">
           <image href={~p"/images/seasons_cut2.png"} width="2172" height="724" />
@@ -13,7 +13,7 @@ defmodule MyLiegeWeb.MapLive do
       <div id="left">
         <div class="section-border section-border--no-bottom ml-1">
           <div class="section-content">
-            The Actions
+            <h1>Actions</h1>
           </div>
         </div>
       </div>
@@ -25,7 +25,7 @@ defmodule MyLiegeWeb.MapLive do
       <div id="right">
         <div class="section-border section-border--no-bottom mr-1">
           <div class="section-content">
-            Information
+            <h1>Information</h1>
           </div>
         </div>
       </div>
