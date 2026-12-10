@@ -1,6 +1,8 @@
 defmodule MyLiegeWeb.MapLive do
   use MyLiegeWeb, :live_view
 
+  alias MyLiege.Engine.Manameter
+
   def render(assigns) do
     ~H"""
     <div id="game" class="grid h-screen map-grid">
@@ -25,10 +27,14 @@ defmodule MyLiegeWeb.MapLive do
           Some information here
         </.side_section>
       </div>
-      <div id="footer" class="col-span-full border mx-1 mb-1">
-        <div class="section-border">
-          Footer
-        </div>
+      <div id="footer" class="relative col-span-full border mx-1 mb-1">
+        <div class="section-border h-full"></div>
+        <%!-- Anchored to the footer's bottom: when taller than the footer it grows up over the map. --%>
+        <.manameter
+          id="footer-manameter"
+          manameter={%Manameter{red: 200, blue: 200, green: 200, yellow: 200, violet: 200}}
+          class="bg-base-50 p-2 absolute bottom-0 left-1/2 z-10 size-46 -translate-x-1/2  section-border"
+        />
       </div>
     </div>
     """
