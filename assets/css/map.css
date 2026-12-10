@@ -1,0 +1,31 @@
+.map-grid {
+  grid-template-columns: clamp(240px, 18vw, 320px) minmax(0, 1fr) clamp(260px, 20vw, 340px);
+  grid-template-rows:    clamp(70px, 11vh, 110px) minmax(0, 1fr) clamp(130px, 11vh, 150px);
+}
+
+.section-border {
+  border: 9px solid transparent;
+
+  border-image-source: url("/images/game_border_9slice.png");
+  border-image-slice: 9 fill;
+  border-image-width: 9px;
+  border-image-repeat: round; 
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+/* Left and right panels: no bottom border */
+.section-border--no-bottom {
+  border-width: 9px 9px 0 9px;
+  border-image-width: 9px 9px 0 9px;
+}
+
+/* Map: top border only */
+.section-border--top-only {
+  border-width: 9px 0 0 0;
+  border-image-width: 9px 0 0 0;
+}
+
+.section-content {
+  padding: 16px;
+}
