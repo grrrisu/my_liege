@@ -113,6 +113,24 @@ defmodule MyLiegeWeb.ThemeLive do
           </div>
         </section>
 
+        <section id="theme-manameter" class="space-y-3">
+          <h2 class="text-lg font-semibold">Manameter</h2>
+          <div class="flex gap-6">
+            <.manameter
+              id="showcase-manameter-even"
+              manameter={
+                %MyLiege.Engine.Manameter{red: 200, blue: 200, green: 200, yellow: 200, violet: 200}
+              }
+            />
+            <.manameter
+              id="showcase-manameter-uneven"
+              manameter={
+                %MyLiege.Engine.Manameter{red: 400, blue: 50, green: 250, yellow: 200, violet: 100}
+              }
+            />
+          </div>
+        </section>
+
         <section id="theme-buttons" class="space-y-3">
           <h2 class="text-lg font-semibold">Buttons</h2>
           <div class="flex flex-wrap gap-2">
